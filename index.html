@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vulnerability Scanner – A comprehensive educational resource and overview of automated cybersecurity scanning tools, techniques, and best practices." />
+  <meta name="keywords" content="vulnerability scanner, cybersecurity, network security, Nessus, Nmap, OpenVAS, Burp Suite, CVE, penetration testing" />
+  <meta property="og:title" content="Vulnerability Scanner – Automated Detection of Security Weaknesses" />
+  <meta property="og:description" content="Learn how vulnerability scanners work, explore popular tools, and follow security best practices." />
+  <title>Vulnerability Scanner | Automated Detection of Security Weaknesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">VulnScan<span class="logo-accent">Pro</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#what-is" class="nav-link">Overview</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#tools" class="nav-link">Tools</a></li>
+        <li><a href="#scanner" class="nav-link">Scanner</a></li>
+        <li><a href="#comparison" class="nav-link">Compare</a></li>
+      </ul>
+      <button class="nav-cta" id="navCta" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="hero-tags" aria-label="Topics">
+        <span class="tag">Cybersecurity</span>
+        <span class="tag">Network Security</span>
+        <span class="tag">Vulnerability Assessment</span>
+      </div>
+      <h1 class="hero-title">
+        Vulnerability Scanner
+        <span class="hero-title-sub">Automated Detection of Security Weaknesses</span>
+      </h1>
+      <p class="hero-subtitle">A Cybersecurity Tool Overview</p>
+      <p class="hero-desc">Discover how automated scanners find, categorize, and help remediate security flaws across networks, applications, and infrastructure — before attackers do.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('what-is').scrollIntoView({behavior:'smooth'})">
+          Learn More <span class="btn-arrow">↓</span>
+        </button>
+        <button class="btn-secondary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
+          View Tools
+        </button>
+      </div>
+      <div class="hero-stats" aria-label="Key statistics">
+        <div class="stat"><span class="stat-num" data-target="26000">0</span><span class="stat-label">CVEs in NVD</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-num" data-target="60">0</span><span class="stat-suffix">%</span><span class="stat-label">Breaches preventable by scanning</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-suffix">+</span><span class="stat-label">Industry-leading tools covered</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span class="scroll-dot"></span>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 1: WHAT IS ===== -->
+  <section id="what-is" class="section section-dark">
+    <div class="container">
+      <div class="section-badge">What Is It?</div>
+      <h2 class="section-title">What Is a Vulnerability Scanner?</h2>
+      <p class="section-intro">
+        A <span class="highlight">Vulnerability Scanner</span> is an automated cybersecurity tool that inspects systems, networks, or web applications to detect security weaknesses before attackers can exploit them.
+      </p>
+      <div class="features-grid">
+        <article class="feature-card" id="feat1">
+          <div class="feature-icon-wrap">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke="#00D9FF" stroke-width="2" opacity="0.3"/>
+              <path d="M12 24 L20 24 M28 24 L36 24 M24 12 L24 20 M24 28 L24 36" stroke="#00D9FF" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="4" fill="#00D9FF" opacity="0.8"/>
+              <circle cx="12" cy="24" r="3" fill="#00D9FF" opacity="0.6"/>
+              <circle cx="36" cy="24" r="3" fill="#00D9FF" opacity="0.6"/>
+              <circle cx="24" cy="12" r="3" fill="#00D9FF" opacity="0.6"/>
+              <circle cx="24" cy="36" r="3" fill="#00D9FF" opacity="0.6"/>
+            </svg>
+          </div>
+          <h3>Scans Networks &amp; Systems</h3>
+          <p>Covers IP addresses, ports, services, and configurations across your entire infrastructure — from endpoints to cloud assets.</p>
+        </article>
+        <article class="feature-card" id="feat2">
+          <div class="feature-icon-wrap">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="32" height="32" rx="4" stroke="#00D9FF" stroke-width="2" opacity="0.3"/>
+              <path d="M16 20 L32 20 M16 26 L28 26 M16 32 L24 32" stroke="#00D9FF" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="36" cy="12" r="6" fill="#FF4444" opacity="0.9"/>
+              <path d="M33 12 L35 14 L39 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Detects Known Vulnerabilities</h3>
+          <p>Checks findings against live CVE databases and known exploit signatures — continuously updated to catch the latest threats.</p>
+        </article>
+        <article class="feature-card" id="feat3">
+          <div class="feature-icon-wrap">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M8 36 L14 24 L20 30 L28 16 L36 22 L42 12" stroke="#00D9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="8" y="8" width="32" height="28" rx="3" stroke="#00D9FF" stroke-width="1.5" opacity="0.3"/>
+              <rect x="12" y="38" width="24" height="3" rx="1.5" fill="#00D9FF" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3>Generates Risk Reports</h3>
+          <p>Prioritizes findings by severity — Critical, High, Medium, Low — so security teams can fix the most dangerous issues first.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: HOW IT WORKS ===== -->
+  <section id="how-it-works" class="section section-mid">
+    <div class="container">
+      <div class="section-badge">Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-intro">Five structured phases transform raw network data into actionable security intelligence.</p>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <article class="timeline-step" id="step1" data-step="01">
+          <div class="step-connector" aria-hidden="true">
+            <div class="step-dot"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-num">01</span>
+            <h3>Discovery</h3>
+            <p>Identify all live hosts, open ports, and running services on the target network using techniques like ping sweeps and SYN scans.</p>
+            <div class="step-tags"><span>Ping Sweep</span><span>Port Scan</span><span>Host Detection</span></div>
+          </div>
+        </article>
+        <article class="timeline-step" id="step2" data-step="02">
+          <div class="step-connector" aria-hidden="true">
+            <div class="step-dot"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-num">02</span>
+            <h3>Enumeration</h3>
+            <p>Gather detailed information: OS versions, software banners, running daemons, and all exposed network interfaces.</p>
+            <div class="step-tags"><span>OS Fingerprint</span><span>Banner Grab</span><span>Service ID</span></div>
+          </div>
+        </article>
+        <article class="timeline-step" id="step3" data-step="03">
+          <div class="step-connector" aria-hidden="true">
+            <div class="step-dot"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-num">03</span>
+            <h3>Detection</h3>
+            <p>Match enumerated findings against CVE databases and known vulnerability signatures to identify security flaws.</p>
+            <div class="step-tags"><span>CVE Matching</span><span>Signature DB</span><span>NVD Lookup</span></div>
+          </div>
+        </article>
+        <article class="timeline-step" id="step4" data-step="04">
+          <div class="step-connector" aria-hidden="true">
+            <div class="step-dot"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-num">04</span>
+            <h3>Analysis</h3>
+            <p>Assess risk level for each vulnerability — Critical, High, Medium, or Low — using CVSS scoring and contextual factors.</p>
+            <div class="step-tags"><span>CVSS Score</span><span>Risk Rating</span><span>Context Analysis</span></div>
+          </div>
+        </article>
+        <article class="timeline-step" id="step5" data-step="05">
+          <div class="step-connector" aria-hidden="true">
+            <div class="step-dot"></div>
+          </div>
+          <div class="step-content">
+            <span class="step-num">05</span>
+            <h3>Reporting</h3>
+            <p>Generate detailed, actionable reports with remediation guidance, patch recommendations, and compliance mappings for security teams.</p>
+            <div class="step-tags"><span>PDF Report</span><span>Patch Guide</span><span>Compliance Map</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== SECTION 4: TOOLS ===== -->
+  <section id="tools" class="section section-mid">
+    <div class="container">
+      <div class="section-badge">Arsenal</div>
+      <h2 class="section-title">Popular Scanning Tools</h2>
+      <p class="section-intro">Industry-trusted tools used by security professionals worldwide. <strong style="color:var(--cyan)">Click any tool</strong> to run a scan.</p>
+      <div class="tools-grid">
+        <article class="tool-card tool-clickable" id="tool-nessus" data-scan-type="full" data-tool-name="Nessus">
+          <div class="tool-header">
+            <div class="tool-logo nessus-logo">N</div>
+            <div class="tool-meta">
+              <h3>Nessus</h3>
+              <span class="tool-badge">Network / Host</span>
+            </div>
+          </div>
+          <p>Professional enterprise scanner. Comprehensive CVE coverage with compliance checks for PCI-DSS, HIPAA, and more.</p>
+          <div class="tool-features"><span>CVE Coverage</span><span>Compliance</span><span>Enterprise</span></div>
+          <div class="tool-action">▶ Run Full Scan</div>
+        </article>
+        <article class="tool-card tool-clickable" id="tool-nmap" data-scan-type="ports" data-tool-name="Nmap">
+          <div class="tool-header">
+            <div class="tool-logo nmap-logo">&gt;_</div>
+            <div class="tool-meta">
+              <h3>Nmap</h3>
+              <span class="tool-badge">Network</span>
+            </div>
+          </div>
+          <p>Open-source port scanner and network mapper. Maps hosts, services, and performs OS fingerprinting with scripting engine.</p>
+          <div class="tool-features"><span>Port Scan</span><span>OS Detection</span><span>Free &amp; Open</span></div>
+          <div class="tool-action">▶ Run Port Scan</div>
+        </article>
+        <article class="tool-card tool-clickable" id="tool-openvas" data-scan-type="full" data-tool-name="OpenVAS">
+          <div class="tool-header">
+            <div class="tool-logo openvas-logo">OV</div>
+            <div class="tool-meta">
+              <h3>OpenVAS</h3>
+              <span class="tool-badge">Network / Host</span>
+            </div>
+          </div>
+          <p>Free, powerful scanner with extensive plugin library. Community-driven updates and Greenbone vulnerability feeds.</p>
+          <div class="tool-features"><span>Plugin Library</span><span>Community</span><span>Free</span></div>
+          <div class="tool-action">▶ Run Full Scan</div>
+        </article>
+        <article class="tool-card tool-clickable" id="tool-burp" data-scan-type="headers" data-tool-name="Burp Suite">
+          <div class="tool-header">
+            <div class="tool-logo burp-logo">BP</div>
+            <div class="tool-meta">
+              <h3>Burp Suite</h3>
+              <span class="tool-badge">Web Application</span>
+            </div>
+          </div>
+          <p>Industry-standard web app testing tool. Intercepts traffic, finds OWASP Top 10 flaws, and supports active scanning.</p>
+          <div class="tool-features"><span>Traffic Intercept</span><span>OWASP</span><span>Active Scan</span></div>
+          <div class="tool-action">▶ Run Header Scan</div>
+        </article>
+        <article class="tool-card tool-clickable" id="tool-nikto" data-scan-type="headers" data-tool-name="Nikto">
+          <div class="tool-header">
+            <div class="tool-logo nikto-logo">NK</div>
+            <div class="tool-meta">
+              <h3>Nikto</h3>
+              <span class="tool-badge">Web Application</span>
+            </div>
+          </div>
+          <p>Open-source web server scanner. Detects outdated software, dangerous files, misconfigurations, and insecure defaults.</p>
+          <div class="tool-features"><span>Web Server</span><span>Misconfigs</span><span>CLI Tool</span></div>
+          <div class="tool-action">▶ Run Header Scan</div>
+        </article>
+        <article class="tool-card tool-clickable" id="tool-qualys" data-scan-type="ssl" data-tool-name="Qualys">
+          <div class="tool-header">
+            <div class="tool-logo qualys-logo">Q</div>
+            <div class="tool-meta">
+              <h3>Qualys</h3>
+              <span class="tool-badge">Cloud-based</span>
+            </div>
+          </div>
+          <p>Cloud platform for continuous vulnerability management. Real-time asset inventory, compliance reporting, and patch orchestration.</p>
+          <div class="tool-features"><span>Cloud</span><span>Continuous</span><span>Compliance</span></div>
+          <div class="tool-action">▶ Run SSL Check</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== SECTION 6: LIVE SCANNER ===== -->
+  <section id="scanner" class="section section-mid">
+    <div class="container">
+      <div class="section-badge">Live Tool</div>
+      <h2 class="section-title">Live Vulnerability Scanner</h2>
+      <p class="section-intro">Enter a target domain or IP to run real security scans. Choose a scan type below.</p>
+
+      <!-- Scan Type Tabs -->
+      <div class="scanner-tabs" role="tablist">
+        <button class="scan-tab active" data-scan="full" role="tab">Full Scan</button>
+        <button class="scan-tab" data-scan="ports" role="tab">Port Scan</button>
+        <button class="scan-tab" data-scan="headers" role="tab">HTTP Headers</button>
+        <button class="scan-tab" data-scan="dns" role="tab">DNS Lookup</button>
+        <button class="scan-tab" data-scan="ssl" role="tab">SSL/TLS Check</button>
+      </div>
+
+      <!-- Scanner Input -->
+      <div class="scanner-input-wrap">
+        <div class="scanner-input-row">
+          <div class="input-icon" aria-hidden="true">⬡</div>
+          <input type="text" id="scanTarget" class="scanner-input" placeholder="Enter domain or IP (e.g. example.com)" autocomplete="off" spellcheck="false" />
+          <button class="btn-scan" id="btnScan" onclick="runScan()">
+            <span class="btn-scan-text">Start Scan</span>
+            <span class="btn-scan-loader" hidden>
+              <span class="loader-dot"></span>
+              <span class="loader-dot"></span>
+              <span class="loader-dot"></span>
+            </span>
+          </button>
+        </div>
+        <p class="scanner-disclaimer">⚠ Only scan targets you own or have authorization to test.</p>
+      </div>
+
+      <!-- Progress -->
+      <div class="scan-progress" id="scanProgress" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-text" id="progressText">Initializing scan...</p>
+      </div>
+
+      <!-- Results -->
+      <div class="scan-results" id="scanResults" hidden>
+        <!-- Risk Summary -->
+        <div class="result-summary" id="resultSummary"></div>
+        <!-- Detail Panels -->
+        <div class="result-panels" id="resultPanels"></div>
+      </div>
+
+      <!-- Error (rendered dynamically) -->
+      <div id="scanError" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 7: COMPARISON TABLE ===== -->
+  <section id="comparison" class="section section-mid">
+    <div class="container">
+      <div class="section-badge">Compare</div>
+      <h2 class="section-title">Tool Comparison</h2>
+      <p class="section-intro">Side-by-side breakdown of the most popular vulnerability scanners.</p>
+      <div class="table-wrap">
+        <table class="compare-table" aria-label="Vulnerability scanner comparison">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Type</th>
+              <th>License</th>
+              <th>CVE DB</th>
+              <th>Web App</th>
+              <th>Network</th>
+              <th>Compliance</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Nessus</code></td><td>Network/Host</td><td>Commercial</td><td>✅</td><td>Partial</td><td>✅</td><td>✅</td><td>Enterprise audits</td></tr>
+            <tr><td><code>Nmap</code></td><td>Network</td><td>Free/OSS</td><td>Via NSE</td><td>❌</td><td>✅</td><td>❌</td><td>Network mapping</td></tr>
+            <tr><td><code>OpenVAS</code></td><td>Network/Host</td><td>Free/OSS</td><td>✅</td><td>Partial</td><td>✅</td><td>Partial</td><td>SMBs, labs</td></tr>
+            <tr><td><code>Burp Suite</code></td><td>Web App</td><td>Free/Pro</td><td>Via plugins</td><td>✅</td><td>❌</td><td>Partial</td><td>Web pen testing</td></tr>
+            <tr><td><code>Nikto</code></td><td>Web App</td><td>Free/OSS</td><td>Partial</td><td>✅</td><td>❌</td><td>❌</td><td>Quick web checks</td></tr>
+            <tr><td><code>Qualys</code></td><td>Cloud</td><td>Commercial</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>Continuous mgmt</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer" class="footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-main">
+        <h2 class="footer-headline">Vulnerability Scanning Is Not Optional</h2>
+        <p class="footer-sub">It's an essential layer of any modern cybersecurity strategy</p>
+        <div class="footer-flow" aria-label="Security posture flow">
+          <div class="flow-step">Proactive Scanning</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Early Detection</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Faster Remediation</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step highlight-step">Stronger Security Posture</div>
+        </div>
+        <div class="tool-badges" aria-label="Tools covered">
+          <span class="badge nessus-b">Nessus</span>
+          <span class="badge nmap-b">Nmap</span>
+          <span class="badge openvas-b">OpenVAS</span>
+          <span class="badge burp-b">Burp Suite</span>
+          <span class="badge nikto-b">Nikto</span>
+          <span class="badge cve-b">CVE</span>
+          <span class="badge cvss-b">CVSS</span>
+        </div>
+        <p class="footer-cta">STAY SECURE. SCAN OFTEN.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>Created for educational purposes · Cybersecurity awareness &amp; tool overview</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#hero">Top</a>
+          <a href="#what-is">Overview</a>
+          <a href="#tools">Tools</a>
+          <a href="#comparison">Compare</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
